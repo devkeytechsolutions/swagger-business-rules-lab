@@ -1,0 +1,32 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Puppy quote example", "version": "1.0.0"},
+  "paths": {
+    "/quotes": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/QuoteRequest"},
+              "example": {"dateOfBirth": "2026-01-01", "policyStartDate": "2026-03-01"}
+            }
+          }
+        },
+        "responses": {"200": {"description": "Eligibility decision"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "QuoteRequest": {
+        "type": "object",
+        "required": ["dateOfBirth", "policyStartDate"],
+        "properties": {
+          "dateOfBirth": {"type": "string", "format": "date"},
+          "policyStartDate": {"type": "string", "format": "date"}
+        }
+      }
+    }
+  }
+}
