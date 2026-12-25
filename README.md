@@ -55,3 +55,5 @@ The printed failures are expected. The script exits successfully when the bounda
 Try adding a March 2, 2026 case for a puppy born January 1 to the two checks in CONTROL. Expect eligibility. The runner will now flag the control failure because your new case detects the bug too.
 
 [Experiment source](mutation_demo.py) · [PIT introduction to mutation testing](https://pitest.org/quickstart/basic_concepts/)
+
+[Read the Day 2 article on LinkedIn](https://www.linkedin.com/pulse/can-your-ai-generated-tests-catch-one-character-bug-devki-gandhe-4zpff/)
