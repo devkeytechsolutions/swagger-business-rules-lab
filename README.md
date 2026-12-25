@@ -40,3 +40,18 @@ python3 -m unittest -v
 February 29 adds a day. March 1 now meets the threshold. The six tests also cover missing inputs, invalid dates, an absent rule, a changed threshold and the days around the cutoff.
 
 This small local simulation checks the two required dates and one age rule. It does not implement a general OpenAPI validator or a real insurance service.
+
+## Day 2 mutation experiment
+
+Run `python3 mutation_demo.py` in this directory with Python 3.9 or later. No dependencies or network access required. The script changes `age >= minimum` to `age > minimum` in a temporary copy. Your checkout stays intact.
+
+| Suite | Original | Changed |
+|---|---|---|
+| Deliberately limited checks at 59 and 61 days | Both pass | Both pass |
+| Six AI-generated Day 1 tests | Six pass | Three fail |
+
+The printed failures are expected. The script exits successfully when the boundary test detects the mutation and the control misses it. The February leap-year case also reaches exactly 60 days. The configurable minimum test checks 59 days against a 59-day minimum. All three expose equality.
+
+Try adding a March 2, 2026 case for a puppy born January 1 to the two checks in CONTROL. Expect eligibility. The runner will now flag the control failure because your new case detects the bug too.
+
+[Experiment source](mutation_demo.py) · [PIT introduction to mutation testing](https://pitest.org/quickstart/basic_concepts/)
